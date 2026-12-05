@@ -42,9 +42,8 @@ Warna mengikuti identitas SafeBite: **putih + kuning** (`#f0c64a`, aksen oranye 
 | `style.css` | Tampilan mobile-first, frame HP di desktop, animasi |
 | `app.js` | Alur foto, data demo, profil alergi, render hasil |
 | `assets/` | Ilustrasi contoh makanan (SVG lokal) |
-| `logo.png` | Logo SafeBite (header) |
+| `logo.png` | Logo SafeBite (header, favicon, ikon PWA) |
 | `manifest.webmanifest` | Metadata PWA |
-| `icon.svg`, `icon-192.png`, `icon-512.png` | Ikon aplikasi |
 
 ## Menyambung ke API sungguhan
 
