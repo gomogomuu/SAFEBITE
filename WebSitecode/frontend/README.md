@@ -30,6 +30,10 @@ ipconfig getifaddr en0   # contoh: 192.168.1.10
 
 PWA (Add to Home Screen) membutuhkan HTTPS atau `localhost`. Paling mudah: deploy ke GitHub Pages / Netlify, lalu buka link-nya di HP.
 
+## Tema
+
+Warna mengikuti identitas SafeBite: **putih + kuning** (`#f0c64a`, aksen oranye `#ee8508`). Warna status tetap hijau/merah/kuning-gelap agar arti "aman / bahaya / waspada" tidak kabur. Logo asli ada di `logo.png` dan dipakai di header layar Scan.
+
 ## File
 
 | File | Isi |
@@ -38,6 +42,7 @@ PWA (Add to Home Screen) membutuhkan HTTPS atau `localhost`. Paling mudah: deplo
 | `style.css` | Tampilan mobile-first, frame HP di desktop, animasi |
 | `app.js` | Alur foto, data demo, profil alergi, render hasil |
 | `assets/` | Ilustrasi contoh makanan (SVG lokal) |
+| `logo.png` | Logo SafeBite (header) |
 | `manifest.webmanifest` | Metadata PWA |
 | `icon.svg`, `icon-192.png`, `icon-512.png` | Ikon aplikasi |
 
