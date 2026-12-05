@@ -1,30 +1,190 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SafeBite Predictor</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f3e8" />
+  <meta name="description" content="SafeBite — foto makanan, cek potensi alergen. Demo aplikasi mobile." />
+  <title>SafeBite — Cek Alergen Makanan</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SafeBite" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="device">
+    <div class="device-island" aria-hidden="true"></div>
 
-    <div class="container">
-        <div class="header-wrapper">
-            <img src="logo.png" alt="Logo" class="logo"> 
-            <h2>SafeBite Predictor</h2>
-        </div>
-        
-        <div class="input-group">
-            <input type="file" id="imageInput" accept="image/*">
+    <div class="app">
+      <!-- ========== LAYAR 1: SCAN ========== -->
+      <section class="screen screen-scan" id="scanScreen" aria-label="Scan makanan">
+        <header class="app-header">
+          <a class="brand" href="#" aria-label="SafeBite">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21c4 0 7-2.6 7-6.5 0-3.4-2.3-5.5-4.2-7.3C13.4 5.8 12 4.3 12 2c0 2.3-1.4 3.8-2.8 5.2C7.3 9 5 11.1 5 14.5 5 18.4 8 21 12 21Z" />
+                <path d="M12 21c-1.6-2.3-1.6-4.8 0-7.5 1.6 2.7 1.6 5.2 0 7.5Z" />
+              </svg>
+            </span>
+            <span class="brand-name">Safe<span>Bite</span></span>
+          </a>
+
+          <div class="header-actions">
+            <span class="demo-badge"><span class="demo-dot" aria-hidden="true"></span>Demo</span>
+            <button type="button" class="icon-btn" id="allergyBtn" aria-label="Atur alergi saya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 5 6v5.5c0 4.3 2.8 7.4 7 9.5 4.2-2.1 7-5.2 7-9.5V6l-7-3Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span class="icon-badge" id="allergyCount" hidden>0</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="scan-heading">
+          <h1>Foto makanannya,<br /><span>cek alergennya.</span></h1>
+          <p>Ambil satu foto — SafeBite yang periksa.</p>
         </div>
 
-        <img id="imagePreview" src="" alt="Image Preview">
-        
-        <button type="button" id="predictBtn">Detect Food</button>
-        
-        <div id="result">Hasil analisis akan muncul di sini...</div>
+        <div class="viewfinder" id="viewfinder" aria-hidden="true">
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+          <span class="scan-line"></span>
+
+          <div class="viewfinder-center">
+            <div class="plate-ring">
+              <div class="plate">
+                <span class="plate-emoji">🥗</span>
+              </div>
+            </div>
+            <span class="viewfinder-chip">Kamera demo</span>
+          </div>
+
+          <div class="viewfinder-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3.2" />
+              <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
+            </svg>
+            Arahkan kamera ke makanan
+          </div>
+        </div>
+
+        <div class="capture-bar">
+          <button type="button" class="side-action" id="galleryBtn">
+            <span class="side-btn" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-4.5-4.5L7 20" />
+              </svg>
+            </span>
+            <span>Galeri</span>
+          </button>
+
+          <button type="button" class="shutter" id="cameraBtn" aria-label="Scan makanan dengan kamera">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" />
+              <circle cx="12" cy="13" r="3.4" />
+            </svg>
+          </button>
+
+          <button type="button" class="side-action" id="demoBtn">
+            <span class="side-btn" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </span>
+            <span>Contoh</span>
+          </button>
+        </div>
+
+        <p class="scan-note">Hasil demo • bukan diagnosis medis</p>
+      </section>
+
+      <!-- ========== OVERLAY: MENGANALISIS ========== -->
+      <div class="analyzing" id="analyzing" hidden>
+        <div class="analyzing-photo">
+          <img id="analyzingImg" alt="Foto makanan yang sedang dianalisis" />
+          <span class="analyzing-scan" aria-hidden="true"></span>
+        </div>
+
+        <div class="analyzing-copy">
+          <div class="pulse-ring" aria-hidden="true"><span></span></div>
+          <h2>Menganalisis makanan…</h2>
+          <p class="analyzing-step" id="analyzingStep">Mendeteksi bahan makanan…</p>
+          <div class="progress-track" aria-hidden="true"><span class="progress-fill" id="progressFill"></span></div>
+          <p class="analyzing-demo">Demo • hasil contoh</p>
+        </div>
+      </div>
+
+      <!-- ========== SHEET: HASIL ========== -->
+      <div class="sheet-backdrop" id="resultBackdrop" hidden></div>
+      <section class="sheet sheet-result" id="resultSheet" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <button type="button" class="sheet-close" id="resultClose" aria-label="Tutup hasil">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+
+        <div class="sheet-scroll" id="resultScroll">
+          <div class="result-photo">
+            <img id="resultImg" alt="Foto makanan yang dianalisis" />
+            <span class="confidence-chip" id="resultConfidence">Keyakinan 93%</span>
+            <div class="result-photo-overlay">
+              <h2 class="result-title" id="resultTitle">Nama makanan</h2>
+            </div>
+          </div>
+          <div class="result-body" id="resultBody"></div>
+        </div>
+
+        <div class="sheet-footer">
+          <button type="button" class="btn-primary" id="scanAgainBtn">Scan makanan lagi</button>
+        </div>
+      </section>
+
+      <!-- ========== SHEET: ALERGI SAYA ========== -->
+      <div class="sheet-backdrop" id="allergyBackdrop" hidden></div>
+      <section class="sheet sheet-allergy" id="allergySheet" role="dialog" aria-modal="true" aria-labelledby="allergyTitle" hidden>
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <button type="button" class="sheet-close" id="allergyClose" aria-label="Tutup pengaturan alergi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+
+        <div class="sheet-scroll">
+          <div class="allergy-head">
+            <span class="allergy-head-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 5 6v5.5c0 4.3 2.8 7.4 7 9.5 4.2-2.1 7-5.2 7-9.5V6l-7-3Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+            <h2 id="allergyTitle">Alergi saya</h2>
+            <p>Pilih bahan yang ingin kamu hindari. Hasil scan akan menandainya lebih dulu.</p>
+          </div>
+
+          <div class="allergy-options" id="allergyOptions"></div>
+          <p class="allergy-note">Disimpan hanya di perangkat ini.</p>
+        </div>
+
+        <div class="sheet-footer">
+          <button type="button" class="btn-primary" id="allergySaveBtn">Simpan pilihan</button>
+        </div>
+      </section>
+
+      <!-- input file -->
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+      <input type="file" id="galleryInput" accept="image/*" hidden />
+
+      <div class="toast" id="toast" role="status" hidden></div>
     </div>
+  </div>
 
-    <script src="script.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

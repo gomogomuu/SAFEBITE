@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Ilustrasi salad buah dengan yogurt">
+  <defs>
+    <radialGradient id="bowl" cx="38%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#fffef9"/>
+      <stop offset=".7" stop-color="#f7f3e8"/>
+      <stop offset="1" stop-color="#e5debd"/>
+    </radialGradient>
+    <radialGradient id="inner" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#fbfcf4"/>
+      <stop offset="1" stop-color="#eef2e2"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="#e3e8dd"/>
+  <g stroke="#d3dac8" stroke-width="2" fill="none" opacity=".85">
+    <path d="M-10 70c60 30 90-18 150 10s100 6 160-8 80 4 110 22"/>
+    <path d="M-10 210c50-24 100 12 150-6s90 22 160 2 70-6 110 10"/>
+    <path d="M-10 350c60 26 90-14 150 8s100-10 160 4 80-2 110 14"/>
+    <path d="M-10 470c50-20 100 10 150-8s90 18 160 0 70 2 110 16"/>
+  </g>
+  <g fill="#d7dfd0">
+    <circle cx="52" cy="46" r="3"/><circle cx="360" cy="90" r="2.4"/><circle cx="40" cy="420" r="2.6"/>
+    <circle cx="356" cy="438" r="3"/><circle cx="300" cy="34" r="2.2"/>
+  </g>
+
+  <ellipse cx="200" cy="402" rx="152" ry="26" fill="#5d6d59" opacity=".18"/>
+  <circle cx="200" cy="298" r="154" fill="#cdd5c4" opacity=".7"/>
+  <circle cx="200" cy="290" r="150" fill="url(#bowl)"/>
+  <circle cx="200" cy="290" r="150" fill="none" stroke="#d2d1bb" stroke-width="2.5"/>
+  <circle cx="200" cy="290" r="126" fill="url(#inner)"/>
+  <circle cx="200" cy="290" r="126" fill="none" stroke="#e3e6d6" stroke-width="2"/>
+  <path d="M108 246a112 112 0 0 1 54-64" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+
+  <!-- yogurt dasar -->
+  <path d="M112 300c8-38 44-66 88-66s80 28 88 66c-30 24-146 24-176 0Z" fill="#fbfaf0"/>
+  <path d="M130 300c14-28 38-44 70-44s56 16 70 44c-28 16-112 16-140 0Z" fill="#fffef8" opacity=".85"/>
+
+  <!-- anggur -->
+  <g>
+    <circle cx="146" cy="248" r="17" fill="#8a63b3"/>
+    <circle cx="141" cy="243" r="5" fill="#b092d1" opacity=".8"/>
+    <circle cx="172" cy="236" r="14" fill="#7b56a5"/>
+    <circle cx="168" cy="232" r="4.2" fill="#a98acb" opacity=".8"/>
+    <circle cx="154" cy="270" r="13" fill="#9670bd"/>
+    <circle cx="150" cy="266" r="3.8" fill="#bda3d9" opacity=".8"/>
+  </g>
+
+  <!-- apel -->
+  <g>
+    <path d="M228 232c-12 0-20 10-20 22 0 14 11 24 24 24s22-10 22-23c0-13-9-23-20-23-2 0-4 0-6 1Z" fill="#d55446"/>
+    <path d="M232 234c-3 8-3 18 0 27" fill="none" stroke="#f08a78" stroke-width="5" stroke-linecap="round"/>
+    <path d="M230 230c2-6 7-9 13-9" fill="none" stroke="#6d9c4b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- stroberi -->
+  <g>
+    <path d="M266 264c9-12 26-10 32 2 6 13-3 30-15 32-10 2-19-10-20-22-1-5 1-9 3-12Z" fill="#d94a44"/>
+    <path d="M266 264c5-6 12-8 18-7-3 5-10 8-18 7Z" fill="#6d9c4b"/>
+    <g fill="#f4d9a6">
+      <circle cx="276" cy="274" r="1.7"/><circle cx="286" cy="280" r="1.7"/><circle cx="280" cy="288" r="1.7"/>
+      <circle cx="290" cy="272" r="1.5"/><circle cx="271" cy="284" r="1.5"/>
+    </g>
+    <path d="M258 238c10-8 24-6 30 4-8 8-22 6-30-4Z" fill="#d94a44"/>
+    <path d="M261 240c4-2 8-2 12 0" fill="none" stroke="#f08a78" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- pisang -->
+  <g>
+    <circle cx="204" cy="262" r="17" fill="#f4e09a"/>
+    <circle cx="230" cy="276" r="14" fill="#f4e09a"/>
+    <circle cx="204" cy="262" r="10" fill="#fbf2c9"/>
+    <circle cx="230" cy="276" r="7.5" fill="#fbf2c9"/>
+    <g fill="#d9bd6a">
+      <circle cx="200" cy="259" r="1.4"/><circle cx="209" cy="261" r="1.4"/><circle cx="204" cy="266" r="1.4"/>
+      <circle cx="226" cy="274" r="1.2"/><circle cx="233" cy="278" r="1.2"/>
+    </g>
+    <path d="M188 232c10-8 24-8 32 0-8 6-24 6-32 0Z" fill="#f6e6a6"/>
+  </g>
+
+  <!-- blueberry & almond -->
+  <g>
+    <circle cx="184" cy="304" r="8" fill="#55618f"/>
+    <circle cx="181" cy="301" r="2.4" fill="#8a94bd" opacity=".8"/>
+    <circle cx="246" cy="306" r="9" fill="#4c5884"/>
+    <circle cx="243" cy="303" r="2.6" fill="#8993ba" opacity=".8"/>
+    <ellipse cx="222" cy="316" rx="10" ry="5.5" transform="rotate(-20 222 316)" fill="#d8b27e"/>
+    <ellipse cx="258" cy="248" rx="9" ry="5" transform="rotate(24 258 248)" fill="#d8b27e"/>
+    <ellipse cx="164" cy="316" rx="8" ry="4.6" transform="rotate(16 164 316)" fill="#cfaa78"/>
+  </g>
+
+  <!-- yogurt drizzle -->
+  <g fill="none" stroke="#fffef7" stroke-linecap="round" stroke-width="9">
+    <path d="M140 286c22 10 46 12 68 6s38-2 56 6"/>
+    <path d="M168 306c18 8 40 8 58 0"/>
+    <path d="M246 266c12 8 22 20 24 32"/>
+  </g>
+  <g fill="none" stroke="#efeada" stroke-linecap="round" stroke-width="2.4">
+    <path d="M146 288c20 8 42 10 62 4"/>
+  </g>
+
+  <!-- daun mint -->
+  <g>
+    <path d="M132 214c-10-10-6-26 8-28 10 8 6 24-8 28Z" fill="#6faa4f"/>
+    <path d="M132 214c-2-10 2-20 8-28" fill="none" stroke="#558b3b" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M212 214c8-10 22-8 26 4-8 10-22 6-26-4Z" fill="#79b357"/>
+    <path d="M216 216c6-4 14-4 22 2" fill="none" stroke="#558b3b" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- madu -->
+  <g fill="#e9b44c" opacity=".85">
+    <circle cx="196" cy="246" r="3.4"/><circle cx="238" cy="252" r="2.8"/><circle cx="268" cy="294" r="3"/>
+  </g>
+</svg>
