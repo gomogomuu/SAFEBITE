@@ -1033,7 +1033,7 @@ body::before {
 
 /* ================= Small phones ================= */
 @media (max-width: 700px) {
-  body { display: block; background: var(--cream); }
+  body { display: block; place-items: normal; background: var(--cream); }
   body::before { display: none; }
   .device-island { display: none; }
   .app {
